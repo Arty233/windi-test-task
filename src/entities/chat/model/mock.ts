@@ -1,0 +1,43 @@
+import type { Chat } from "@/shared/types";
+
+export const mockChats: Chat[] = [
+  {
+    id: "1",
+    name: "Alice Johnson",
+    unreadCount: 2,
+    lastMessage: {
+      id: "1",
+      chatId: "1",
+      text: "Hey! How are you?",
+      timestamp: new Date(Date.now() - 3600000),
+      senderId: "2",
+      senderName: "Alice",
+    },
+  },
+  {
+    id: "2",
+    name: "Bob Smith",
+    unreadCount: 0,
+    lastMessage: {
+      id: "2",
+      chatId: "2",
+      text: "See you tomorrow!",
+      timestamp: new Date(Date.now() - 7200000),
+      senderId: "3",
+      senderName: "Bob",
+    },
+  },
+  {
+    id: "3",
+    name: "Carol Williams",
+    unreadCount: 5,
+    lastMessage: {
+      id: "3",
+      chatId: "3",
+      text: "Can you send me the files?",
+      timestamp: new Date(Date.now() - 10800000),
+      senderId: "4",
+      senderName: "Carol",
+    },
+  },
+];

@@ -5,6 +5,8 @@ export const mockChats: Chat[] = [
     id: "1",
     name: "Alice Johnson",
     unreadCount: 2,
+    avatar:
+      "https://news.store.rambler.ru/img/d54d8e9be5899efb83b98d22fac01c63?img-format=auto&img-1-resize=height:350,fit:max&img-2-filter=sharpen",
     lastMessage: {
       id: "1",
       chatId: "1",

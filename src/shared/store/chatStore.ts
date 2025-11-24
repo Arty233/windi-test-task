@@ -9,9 +9,37 @@ class ChatStore {
   activeChatId: string = "";
   loading: boolean = false;
   currentUserId: string = "1";
+  private autoMessageInterval: number | null = null;
 
   constructor() {
     makeAutoObservable(this);
+    this.startAutoMessages();
+  }
+
+  startAutoMessages() {
+    if (this.autoMessageInterval) {
+      clearInterval(this.autoMessageInterval);
+    }
+    this.autoMessageInterval = setInterval(() => {
+      if (this.activeChatId) {
+        const newMessage: Message = {
+          id: Date.now().toString(),
+          chatId: this.activeChatId,
+          text: `Incoming message at ${new Date().toLocaleTimeString()}`,
+          timestamp: new Date(),
+          senderId: "2",
+          senderName: "Alice",
+        };
+        this.messages.push(newMessage);
+      }
+    }, 5000);
+  }
+
+  stopAutoMessages() {
+    if (this.autoMessageInterval) {
+      clearInterval(this.autoMessageInterval);
+      this.autoMessageInterval = null;
+    }
   }
 
   async loadChats() {

@@ -1,5 +1,6 @@
 import type { FC } from "react";
-import { useState, useEffect } from "react";
+import { useRef, useEffect, useState } from "react";
+import { List } from "react-window";
 import type { Message as MessageType, Chat as ChatType } from "@/shared/types";
 import { Message } from "@/entities/message";
 import { SendMessage } from "@/features/send-message";
@@ -17,11 +18,40 @@ export const Chat: FC<ChatProps> = ({
   currentUserId,
   onSendMessage,
 }) => {
-  const [displayedMessages, setDisplayedMessages] = useState<MessageType[]>([]);
+  const listRef = useRef<any>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [containerHeight, setContainerHeight] = useState(0);
 
   useEffect(() => {
-    setDisplayedMessages(messages);
-  }, [messages]);
+    if (containerRef.current) {
+      setContainerHeight(containerRef.current.clientHeight);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (listRef.current) {
+      listRef.current.scrollToItem(0, "start");
+    }
+  }, [messages.length]);
+
+  const Row = ({
+    index,
+    messages,
+    style,
+  }: {
+    messages: MessageType[];
+    index?: number;
+    style?: React.CSSProperties;
+  }) => {
+    const reversedMessages = [...messages].reverse();
+    const message = reversedMessages[index ? index : 0];
+    console.log('STYLE:', style);
+    return (
+      <div style={{ ...style, padding: "0 20px", height: '20px'}}>
+        <Message message={message} isOwn={message.senderId === currentUserId} />
+      </div>
+    );
+  };
 
   return (
     <div
@@ -43,24 +73,21 @@ export const Chat: FC<ChatProps> = ({
         <h2>{chat.name}</h2>
       </div>
       <div
+        ref={containerRef}
         style={{
           flex: 1,
-          padding: 20,
-          overflowY: "scroll",
           background: "#f5f5f5",
           minHeight: 0,
-          display: "flex",
-          flexDirection: "column-reverse",
         }}
       >
-        {[...displayedMessages].reverse().map((message) => (
-          <Message
-            key={message.id}
-            message={message}
-            isOwn={message.senderId === currentUserId}
+        {containerHeight > 0 && (
+          <List
+            rowHeight={100}
+            rowCount={messages.length}
+            rowComponent={Row}
+            rowProps={{ messages }}
           />
-        ))}
-        <div />
+        )}
       </div>
       <SendMessage onSend={onSendMessage} />
     </div>

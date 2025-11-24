@@ -1,7 +1,7 @@
 import { makeAutoObservable, runInAction } from "mobx";
 import type { Chat, Message } from "@/shared/types";
 import { getChats } from "@/shared/api";
-import { mockMessages } from "@/entities/message/model/mock";
+import { getMessages } from "@/entities/message/model/mock";
 
 class ChatStore {
   chats: Chat[] = [];
@@ -20,9 +20,9 @@ class ChatStore {
       const data = await getChats();
       runInAction(() => {
         this.chats = data;
-        this.messages = mockMessages;
         if (data.length > 0) {
           this.activeChatId = data[0].id;
+          this.loadMessages(data[0].id);
         }
         this.loading = false;
       });
@@ -34,8 +34,17 @@ class ChatStore {
     }
   }
 
+  loadMessages(chatId: string) {
+    const chatMessages = getMessages(chatId);
+    const existingMessages = this.messages.filter((m) => m.chatId !== chatId);
+    this.messages = [...existingMessages, ...chatMessages];
+  }
+
   setActiveChatId(chatId: string) {
     this.activeChatId = chatId;
+    if (!this.messages.some((m) => m.chatId === chatId)) {
+      this.loadMessages(chatId);
+    }
   }
 
   sendMessage(text: string) {

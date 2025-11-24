@@ -21,14 +21,22 @@ class ChatStore {
       clearInterval(this.autoMessageInterval);
     }
     this.autoMessageInterval = setInterval(() => {
-      if (this.activeChatId) {
+      if (this.activeChatId && this.activeChat) {
+        const chatNames: Record<string, { id: string; name: string }> = {
+          "1": { id: "2", name: "Alice Johnson" },
+          "2": { id: "3", name: "Bob Smith" },
+          "3": { id: "4", name: "Carol Williams" },
+        };
+        
+        const sender = chatNames[this.activeChatId] || { id: "2", name: "User" };
+        
         const newMessage: Message = {
           id: Date.now().toString(),
           chatId: this.activeChatId,
           text: `Incoming message at ${new Date().toLocaleTimeString()}`,
           timestamp: new Date(),
-          senderId: "2",
-          senderName: "Alice",
+          senderId: sender.id,
+          senderName: sender.name,
         };
         this.messages.push(newMessage);
       }

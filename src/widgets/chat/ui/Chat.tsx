@@ -49,6 +49,8 @@ export const Chat: FC<ChatProps> = ({
           overflowY: "scroll",
           background: "#f5f5f5",
           minHeight: 0,
+          display: "flex",
+          flexDirection: "column-reverse",
         }}
       >
         {displayedMessages.map((message) => (

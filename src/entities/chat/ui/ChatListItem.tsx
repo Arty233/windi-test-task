@@ -43,7 +43,6 @@ export const ChatListItem: FC<ChatListItemProps> = ({
           <img
             src={chat.avatar}
             alt={chat.name.charAt(0).toUpperCase()}
-            // onError={(e) => (e.currentTarget.a = )}
             style={{
               width: "100%",
               height: "100%",

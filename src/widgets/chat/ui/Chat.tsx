@@ -53,7 +53,7 @@ export const Chat: FC<ChatProps> = ({
           flexDirection: "column-reverse",
         }}
       >
-        {displayedMessages.map((message) => (
+        {[...displayedMessages].reverse().map((message) => (
           <Message
             key={message.id}
             message={message}

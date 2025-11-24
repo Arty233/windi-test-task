@@ -1,6 +1,7 @@
 import { makeAutoObservable, runInAction } from "mobx";
 import type { Chat, Message } from "@/shared/types";
 import { getChats } from "@/shared/api";
+import { mockMessages } from "@/entities/message/model/mock";
 
 class ChatStore {
   chats: Chat[] = [];
@@ -19,6 +20,7 @@ class ChatStore {
       const data = await getChats();
       runInAction(() => {
         this.chats = data;
+        this.messages = mockMessages;
         if (data.length > 0) {
           this.activeChatId = data[0].id;
         }

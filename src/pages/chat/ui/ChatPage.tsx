@@ -31,6 +31,7 @@ export const ChatPage: FC = observer(() => {
         display: "grid",
         gridTemplateColumns: "300px 1fr",
         height: "100vh",
+        overflow: "hidden",
       }}
     >
       <ChatList

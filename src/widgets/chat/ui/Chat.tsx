@@ -24,12 +24,20 @@ export const Chat: FC<ChatProps> = ({
   }, [messages]);
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", height: "100%" }}>
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        height: "100%",
+        minHeight: 0,
+      }}
+    >
       <div
         style={{
           padding: 10,
           borderBottom: "1px solid #ddd",
           background: "white",
+          flexShrink: 0,
         }}
       >
         <h2>{chat.name}</h2>
@@ -38,8 +46,9 @@ export const Chat: FC<ChatProps> = ({
         style={{
           flex: 1,
           padding: 20,
-          overflowY: "auto",
+          overflowY: "scroll",
           background: "#f5f5f5",
+          minHeight: 0,
         }}
       >
         {displayedMessages.map((message) => (

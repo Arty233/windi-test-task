@@ -14,11 +14,18 @@ export const ChatList: FC<ChatListProps> = ({
   onChatSelect,
 }) => {
   return (
-    <div style={{ height: "100%", borderRight: "1px solid #ddd" }}>
+    <div
+      style={{
+        height: "100%",
+        borderRight: "1px solid #ddd",
+        display: "flex",
+        flexDirection: "column",
+      }}
+    >
       <div style={{ padding: 10, borderBottom: "1px solid #ddd" }}>
         <h2>Messages</h2>
       </div>
-      <div style={{ overflowY: "auto" }}>
+      <div style={{ flex: 1, overflowY: "auto", minHeight: 0 }}>
         {chats.map((chat) => (
           <ChatListItem
             key={chat.id}
